@@ -1,3 +1,7 @@
+## 3.5.1-3
+
+- ⬆️ Paperless-ngx 3.5.1 (automatic update)
+
 ## 3.5.1-2 (fork AxaliaN)
 
 - 🐛 Keep ALLOWED_HOSTS=* (Paperless 3.5 change) and fix default PAPERLESS_URL
