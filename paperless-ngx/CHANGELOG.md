@@ -1,3 +1,7 @@
+## 3.5.1-1 (fork AxaliaN)
+
+- 🐛 Rebuilt on upstream main incl. rootfs fix (#469); refreshed stale Debian pins
+
 ## 3.5.1 (fork AxaliaN)
 
 - ⬆️ Update paperless-ngx/paperless-ngx to v3.5.1 (built from AxaliaN/paperless-home-assistant-addon)
