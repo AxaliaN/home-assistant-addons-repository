@@ -1,0 +1,40 @@
+---
+name: Sync Paperless version
+
+# yamllint disable-line rule:truthy
+on:
+  schedule:
+    - cron: "47 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bump version when a newer image exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          config=paperless-ngx/config.yaml
+          image="${OWNER,,}/paperless-ngx/amd64"
+          token=$(curl -s "https://ghcr.io/token?scope=repository:${image}:pull" | jq -r .token)
+          tags=$(curl -s -H "Authorization: Bearer ${token}" "https://ghcr.io/v2/${image}/tags/list?n=1000" | jq -r '.tags[]' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9]+)?$')
+          newest=$(printf '%s\n' $tags | sort -V | tail -1)
+          current=$(yq '.version' "$config")
+          echo "current=${current} newest=${newest}"
+          if [ -z "$newest" ] || [ "$(printf '%s\n%s\n' "$current" "$newest" | sort -V | tail -1)" = "$current" ]; then
+            echo "Up to date"
+            exit 0
+          fi
+          sed -i "s/^version: .*/version: ${newest}/" "$config"
+          { printf '## %s\n\n- ⬆️ Paperless-ngx %s (automatic update)\n\n' "$newest" "${newest%-*}"; cat paperless-ngx/CHANGELOG.md; } > changelog.tmp
+          mv changelog.tmp paperless-ngx/CHANGELOG.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Paperless-ngx ${newest}"
+          git push
