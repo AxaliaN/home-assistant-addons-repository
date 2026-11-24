@@ -1,3 +1,7 @@
+## 3.5.1-2 (fork AxaliaN)
+
+- 🐛 Keep ALLOWED_HOSTS=* (Paperless 3.5 change) and fix default PAPERLESS_URL
+
 ## 3.5.1-1 (fork AxaliaN)
 
 - 🐛 Rebuilt on upstream main incl. rootfs fix (#469); refreshed stale Debian pins
