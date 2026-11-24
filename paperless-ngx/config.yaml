@@ -1,5 +1,5 @@
 name: Paperless-ngx
-version: 4.0.6
+version: 3.5.1
 slug: paperless-ngx
 url: https://github.com/paperless-ngx/paperless-ngx
 init: false
@@ -14,7 +14,6 @@ description: Paperless is an application that manages your personal documents. W
   binders into a searchable archive and provides many utilities for finding and managing
   your documents.
 arch:
-- aarch64
 - amd64
 startup: system
 ports:
@@ -57,4 +56,4 @@ schema:
   tika_gotenberg: bool
   x_forwarded_host_no_port: bool?
   locales: str?
-image: ghcr.io/benoitanastay/paperless-ngx/{arch}
+image: ghcr.io/axalian/paperless-ngx/{arch}
