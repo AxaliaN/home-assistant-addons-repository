@@ -1,3 +1,7 @@
+## 3.6.2
+
+- ⬆️ Paperless-ngx 3.6.2 (automatic update)
+
 ## 3.6.1
 
 - ⬆️ Paperless-ngx 3.6.1 (automatic update)
